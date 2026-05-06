@@ -1,0 +1,67 @@
+/* Minimal responsive styling for Tic-Tac-Toe */
+:root{
+  --bg-1: #0f172a; /* deep navy */
+  --bg-2: #06121b; /* near black blue */
+  --card: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  --muted: #9aa4b2;
+  --x-color: #ff6b6b; /* warm red for X */
+  --o-color: #7ce7c5; /* mint for O */
+  --cell-bg: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  --btn-grad: linear-gradient(90deg,#7b61ff,#ff6ab6);
+  --btn-alt: linear-gradient(90deg,#3dd3ff,#5ef0a6);
+  --win: linear-gradient(90deg,#ffd166,#ffd8a8);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial}
+.body-wrapper{display:flex;align-items:center;justify-content:center;padding:20px}
+body{display:flex;align-items:center;justify-content:center;background:radial-gradient(1200px 600px at 10% 10%, rgba(123,97,255,0.12), transparent), radial-gradient(900px 500px at 90% 90%, rgba(255,107,182,0.08), transparent), var(--bg-1);min-height:100vh;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial;color:#e6eef8}
+.container{width:100%;max-width:720px;background:var(--card);backdrop-filter:blur(6px);border-radius:16px;box-shadow:0 10px 40px rgba(3,7,18,0.6);padding:22px;border:1px solid rgba(255,255,255,0.04)}
+.header h1{margin:0;font-size:1.6rem;letter-spacing:0.6px;background:linear-gradient(90deg,#7b61ff,#ff6ab6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{margin:6px 0 12px;color:var(--muted)}
+.controls{display:flex;flex-direction:column;gap:12px;margin-bottom:12px}
+.names{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.names label{display:flex;flex-direction:column;font-size:0.85rem;color:var(--muted)}
+.names input{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#e6eef8}
+.btn{padding:10px 14px;border-radius:12px;border:0;background:var(--btn-grad);color:white;cursor:pointer;box-shadow:0 6px 18px rgba(123,97,255,0.12);transition:transform .18s ease, box-shadow .18s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(123,97,255,0.16)}
+.btn.alt{background:var(--btn-alt);color:#052227}
+.status-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.turn{font-weight:600;color:var(--accent)}
+.board-area{display:flex;justify-content:center;padding:8px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:460px}
+.board{position:relative}
+.cell{aspect-ratio:1/1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.75rem;background:var(--cell-bg);cursor:pointer;user-select:none;border:1px solid rgba(255,255,255,0.04);box-shadow:inset 0 -6px 24px rgba(2,6,23,0.25);transition:transform .14s ease, box-shadow .14s ease, background .14s ease}
+.cell:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 18px 40px rgba(2,6,23,0.5)}
+.cell.small{font-size:2rem}
+.cell.disabled{cursor:not-allowed;opacity:0.9}
+.cell.win{background:var(--win);box-shadow:0 12px 30px rgba(255,209,102,0.12);transform:scale(1.03)}
+/* Mark-specific colors */
+.cell.mark-x{color:var(--x-color);text-shadow:0 6px 28px rgba(255,107,107,0.12)}
+.cell.mark-o{color:var(--o-color);text-shadow:0 6px 28px rgba(124,231,197,0.08)}
+/* subtle animated highlight for empty hover */
+.cell:not(.disabled):not(.win):hover{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)), linear-gradient(90deg, rgba(123,97,255,0.02), rgba(255,107,182,0.02))}
+.cell.small{font-size:2rem}
+.cell.disabled{cursor:not-allowed;opacity:0.8}
+.cell.win{background:linear-gradient(90deg,var(--win),#fff3bf);box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+/* Winner overlay */
+.result{margin-top:8px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:#e6eef8}
+.footer{margin-top:12px;color:var(--muted);font-size:0.85rem}
+/* Responsive tweaks */
+@media (max-width:420px){
+  .cell{font-size:2rem}
+  .names{flex-direction:column;align-items:stretch}
+  .status-row{flex-direction:column;align-items:flex-start}
+}
+
+/* Win-line SVG overlay */
+.win-line-svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.win-line-svg line{stroke:#ffd166;stroke-width:10;stroke-linecap:round;filter:drop-shadow(0 8px 18px rgba(255,177,66,0.12));stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset .7s cubic-bezier(.2,.9,.2,1)}
+.win-line-svg.show line{stroke-dashoffset:0}
+
+/* Big winner announcement */
+.winner-announcement{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.winner-announcement .card{pointer-events:auto;background:linear-gradient(90deg,#14182b88,#1a233faa);padding:18px 26px;border-radius:14px;border:1px solid rgba(255,255,255,0.06);box-shadow:0 20px 60px rgba(2,6,23,0.6);text-align:center;transform:translateY(-8px);animation:pop .36s cubic-bezier(.2,.9,.2,1)}
+.winner-announcement .title{font-size:2.1rem;font-weight:800;line-height:1;color:transparent;background:linear-gradient(90deg,#ffd166,#ffb86b);-webkit-background-clip:text;background-clip:text}
+.winner-announcement .subtitle{margin-top:6px;color:var(--muted);font-weight:600}
+
+@keyframes pop{0%{opacity:0;transform:translateY(6px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}

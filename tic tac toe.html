@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic-Tac-Toe</title>
+  <link rel="stylesheet" href="tic tac toe css.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Tic‑Tac‑Toe</h1>
+      <p class="subtitle">A simple two-player game — responsive and minimal.</p>
+    </header>
+
+    <section class="controls">
+      <div class="names">
+        <label>
+          Player X name:
+          <input id="nameX" type="text" placeholder="Player X" maxlength="20" />
+        </label>
+        <label>
+          Player O name:
+          <input id="nameO" type="text" placeholder="Player O" maxlength="20" />
+        </label>
+        <button id="startButton" class="btn">Start Game</button>
+      </div>
+
+      <div class="status-row">
+        <div id="turnDisplay" class="turn">Press Start to begin</div>
+        <button id="resetButton" class="btn alt">Reset Game</button>
+      </div>
+    </section>
+
+    <section class="board-area">
+      <div id="board" class="board" aria-label="Tic Tac Toe board">
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Click a cell to place your mark. Cannot overwrite a spot.</small>
+    </footer>
+  </main>
+
+  <script src="tic tac toe java.js"></script>
+</body>
+</html>
